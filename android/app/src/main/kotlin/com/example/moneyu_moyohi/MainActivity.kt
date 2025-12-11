@@ -1,4 +1,4 @@
-package com.example.moneyu_moyohi
+package com.example.moneyu
 
 import io.flutter.embedding.android.FlutterActivity
 

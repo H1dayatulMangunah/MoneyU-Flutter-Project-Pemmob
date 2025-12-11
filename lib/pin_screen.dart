@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'home_screen.dart'; 
+import 'home_screen.dart';
 import 'constants.dart';
 
 class PinScreen extends StatefulWidget {
@@ -20,20 +20,19 @@ class _PinScreenState extends State<PinScreen> {
     super.dispose();
   }
 
-  // Simpan PIN (Mirip PinSetupActivity.kt)
+  // --- (Fungsi _savePin, _verifyPin, _confirmResetPin tidak berubah) ---
   Future<void> _savePin() async {
     if (_pinController.text.length == 6) {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('USER_PIN', _pinController.text);
-      
+
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text("PIN Berhasil dibuat!")),
         );
-        // Setelah buat, pindah ke mode verifikasi
         Navigator.pushReplacement(
-          context, 
-          MaterialPageRoute(builder: (context) => const PinScreen(isSetup: false))
+            context,
+            MaterialPageRoute(builder: (context) => const PinScreen(isSetup: false))
         );
       }
     } else {
@@ -43,17 +42,15 @@ class _PinScreenState extends State<PinScreen> {
     }
   }
 
-  // Cek PIN (Mirip PinVerifyActivity.kt)
   Future<void> _verifyPin() async {
     final prefs = await SharedPreferences.getInstance();
     String? savedPin = prefs.getString('USER_PIN');
 
     if (savedPin == _pinController.text) {
       if (mounted) {
-        // PIN Benar -> Masuk Home
         Navigator.pushReplacement(
-          context, 
-          MaterialPageRoute(builder: (context) => const HomeScreen())
+            context,
+            MaterialPageRoute(builder: (context) => const HomeScreen())
         );
       }
     } else {
@@ -94,36 +91,37 @@ class _PinScreenState extends State<PinScreen> {
       }
     }
   }
+  // --- (Akhir fungsi) ---
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Column(
-        children: [
-          // Header Biru + Logo
-          Expanded(
-            flex: 2,
-            child: Container(
+      // START PERUBAHAN UTAMA
+      body: SingleChildScrollView( // Memastikan layar bisa digulir saat keyboard muncul
+        child: Column(
+          children: [
+            // Header Biru + Logo (Ganti Expanded menjadi Container dengan tinggi tetap)
+            Container(
               width: double.infinity,
+              height: MediaQuery.of(context).size.height * 0.35, // Menggunakan persentase layar, sekitar 35%
               color: AppColors.bluePrimary,
               alignment: Alignment.center,
-              child: Image.asset('assets/images/logo.png', width: 120, height: 120, fit: BoxFit.contain),
+              child: Image.asset('assets/images/ic_logo.png', width: 120, height: 120, fit: BoxFit.contain),
             ),
-          ),
-          // Form Input
-          Expanded(
-            flex: 3,
-            child: Padding(
+            // Form Input (Ganti Expanded menjadi Padding biasa)
+            Padding(
               padding: const EdgeInsets.all(24.0),
               child: Column(
+                // Gunakan MainAxisSize.min agar Column menyesuaikan dengan kontennya
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
                     widget.isSetup ? "Buat Sandi Anda" : "Masukkan Sandi Anda",
                     style: const TextStyle(
-                      fontSize: 22, 
-                      fontWeight: FontWeight.bold, 
-                      color: AppColors.textPrimary
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textPrimary
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -140,8 +138,8 @@ class _PinScreenState extends State<PinScreen> {
                       fillColor: Colors.grey[200],
                       counterText: "",
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10), 
-                        borderSide: BorderSide.none
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: BorderSide.none
                       ),
                     ),
                   ),
@@ -173,8 +171,12 @@ class _PinScreenState extends State<PinScreen> {
                 ],
               ),
             ),
-          ),
-        ],
+            // END PERUBAHAN UTAMA
+
+            // Tambahkan Padding di bawah jika perlu, untuk memberikan sedikit ruang di bagian bawah.
+            const SizedBox(height: 20),
+          ],
+        ),
       ),
     );
   }

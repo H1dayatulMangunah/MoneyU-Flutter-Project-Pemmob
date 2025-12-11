@@ -200,7 +200,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
           ),
         ],
       ),
-      
+
       // --- FOOTER NAVIGASI (konstan di semua screen) ---
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: 2,
@@ -218,18 +218,6 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
         },
         items: [
           BottomNavigationBarItem(
-            icon: Image.asset('assets/images/icon_2.png', width: 32, height: 32, color: Colors.white70),
-            activeIcon: Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: Colors.white12,
-                shape: BoxShape.circle,
-              ),
-              child: Image.asset('assets/images/icon_2.png', width: 28, height: 28, color: Colors.white),
-            ),
-            label: "Buku",
-          ),
-          BottomNavigationBarItem(
             icon: Image.asset('assets/images/icon_1.png', width: 32, height: 32, color: Colors.white70),
             activeIcon: Container(
               padding: const EdgeInsets.all(6),
@@ -238,6 +226,18 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
                 shape: BoxShape.circle,
               ),
               child: Image.asset('assets/images/icon_1.png', width: 28, height: 28, color: Colors.white),
+            ),
+            label: "Buku",
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset('assets/images/icon_2.png', width: 32, height: 32, color: Colors.white70),
+            activeIcon: Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: Colors.white12,
+                shape: BoxShape.circle,
+              ),
+              child: Image.asset('assets/images/icon_2.png', width: 28, height: 28, color: Colors.white),
             ),
             label: "Dompet",
           ),

@@ -82,20 +82,20 @@ class _NotesScreenState extends State<NotesScreen> {
                 color: Colors.white12,
                 shape: BoxShape.circle,
               ),
-              child: Image.asset('assets/images/icon_2.png', width: 28, height: 28, color: Colors.white),
+              child: Image.asset('assets/images/icon_1.png', width: 28, height: 28, color: Colors.white),
             ),
             label: "Buku",
           ),
           // ITEM 2: DOMPET
           BottomNavigationBarItem(
-            icon: Image.asset('assets/images/icon_1.png', width: 32, height: 32, color: Colors.white70),
+            icon: Image.asset('assets/images/icon_2.png', width: 32, height: 32, color: Colors.white70),
             activeIcon: Container(
               padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
                 color: Colors.white12,
                 shape: BoxShape.circle,
               ),
-              child: Image.asset('assets/images/icon_1.png', width: 28, height: 28, color: Colors.white),
+              child: Image.asset('assets/images/icon_2.png', width: 28, height: 28, color: Colors.white),
             ),
             label: "Dompet",
           ),

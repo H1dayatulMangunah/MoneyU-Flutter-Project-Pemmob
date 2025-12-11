@@ -8,7 +8,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:moneyu_moyohi/main.dart'; // Pastikan nama package ini sesuai dengan di pubspec.yaml
+import 'package:moneyu/main.dart'; // Pastikan nama package ini sesuai dengan di pubspec.yaml
 
 void main() {
   testWidgets('Pin Setup Screen smoke test', (WidgetTester tester) async {

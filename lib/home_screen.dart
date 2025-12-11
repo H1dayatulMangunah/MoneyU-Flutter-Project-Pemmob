@@ -273,7 +273,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      
+
       // --- FOOTER NAVIGASI (Index 1) ---
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: 1,
@@ -291,18 +291,6 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         items: [
           BottomNavigationBarItem(
-            icon: Image.asset('assets/images/icon_2.png', width: 32, height: 32, color: Colors.white70),
-            activeIcon: Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: Colors.white12,
-                shape: BoxShape.circle,
-              ),
-              child: Image.asset('assets/images/icon_2.png', width: 28, height: 28, color: Colors.white),
-            ),
-            label: "Buku",
-          ),
-          BottomNavigationBarItem(
             icon: Image.asset('assets/images/icon_1.png', width: 32, height: 32, color: Colors.white70),
             activeIcon: Container(
               padding: const EdgeInsets.all(6),
@@ -311,6 +299,18 @@ class _HomeScreenState extends State<HomeScreen> {
                 shape: BoxShape.circle,
               ),
               child: Image.asset('assets/images/icon_1.png', width: 28, height: 28, color: Colors.white),
+            ),
+            label: "Buku",
+          ),
+          BottomNavigationBarItem(
+            icon: Image.asset('assets/images/icon_2.png', width: 32, height: 32, color: Colors.white70),
+            activeIcon: Container(
+              padding: const EdgeInsets.all(6),
+              decoration: BoxDecoration(
+                color: Colors.white12,
+                shape: BoxShape.circle,
+              ),
+              child: Image.asset('assets/images/icon_2.png', width: 28, height: 28, color: Colors.white),
             ),
             label: "Dompet",
           ),
