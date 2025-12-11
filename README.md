@@ -1,4 +1,4 @@
-# MoneyU-MoYoHi 💸
+# MoneyU
 
 **MoneyU** adalah aplikasi pencatatan keuangan harian berbasis mobile yang dirancang untuk membantu pengguna mengelola pemasukan dan pengeluaran dengan mudah, aman, dan transparan.
 
